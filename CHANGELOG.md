@@ -14,3 +14,9 @@ Initial experimental preview.
 
 - Passed 4,215 real-host assertions in After Effects 27.0.1x10 on macOS.
 - Added a reproducible host diagnostic and documented remaining manual checks.
+
+### Extended verification — 2026-12-10
+
+- Verified one-step Undo, saved-project reload, and differing controls in two independent labs.
+- Produced a 3-second MP4 and verified its container dimensions/duration; visual review remains pending.
+- Installed the ScriptUI panel and verified its Window entry after restart; docking/resize remains pending.

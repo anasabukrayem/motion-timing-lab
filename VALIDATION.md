@@ -40,14 +40,20 @@ The diagnostic removed its temporary QA compositions/folders and did not save fi
 
 Download the full repository, keep its folder layout, and run `scripts/HostSmokeTest.jsx` via **File → Scripts → Run Script File…**. The result appears in an alert. No file-write/network permission is needed. Use a disposable project for QA; AE may retain unused null-source solids in its Solids folder.
 
+### Extended host checks
+
+- **Save/reload and isolation: passed.** Two retained labs used 24/30 fps with different duration/travel/stagger values. Editing A left B's evaluated motion unchanged. AEP save/reopen retained the three changed controls and both labs' evaluated positions without expression errors.
+- **Undo: passed.** A fresh lab was created, then Undo was invoked from the UI. A separate verifier confirmed the created composition and folder were absent, and project item count returned from the temporary creation to its original eight items.
+- **Render: produced, visual review pending.** AE's queue reported DONE for a three-second render. The default output module selected MP4 despite the diagnostic requesting a MOV filename. The diagnostic's final file-existence assertion therefore failed against the expected MOV path. Filesystem inspection found the actual 220,023-byte MP4; its container reports 3.0 seconds and 1280 × 720. This resolves the filename mismatch, but is not a decoded-frame or visual-quality check.
+- **Installation: passed.** AE's Install ScriptUI Panel command reported a successful copy into the preferences folder. AE was restarted, the checkpoint AEP reopened, and MotionTimingLab.jsx appeared in Window. The automation surface did not expose a usable panel window, so opening, docking, resizing, and creation from the installed instance are not claimed as verified.
+
+Local AEP checkpoints, diagnostic helpers, and render files stay in the ignored `local-verification/` folder and are not published.
+
 ### Remaining manual checks
 
-- [ ] Docked palette installation and resize.
-- [ ] One Undo removes a complete creation.
-- [ ] Project save/reload.
-- [ ] Rendered output inspection.
+- [ ] Open the installed panel from Window, dock it, resize it, and create a lab from that instance.
 - [ ] Palette field interaction for all settings and UI error messages.
-- [ ] Isolation with differing controls in multiple retained labs.
+- [ ] Decode/play the exported MP4 and visually inspect the movement and text.
 
 Only the exact AE build above is host-tested. The pass does not establish support for every AE version or guarantee the absence of all defects.
 
