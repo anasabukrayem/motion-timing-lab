@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare six animation timing curves. A new open-source After Effects study by Anas Abukrayem.">
+  <title>Motion Timing Lab — Anas Abukrayem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav><a href="https://www.anasabukrayem.com/">ANAS ABUKRAYEM</a><a href="https://github.com/AnasAbukrayem/motion-timing-lab">SOURCE ↗</a></nav>
+  <header><p class="eyebrow"><span></span> INDEPENDENT MOTION STUDY / 001</p>
+    <h1>Same distance.<br><em>Different intention.</em></h1>
+    <p class="intro">A small lab for a big animation decision: how should a movement feel?<br>Compare six curves. Change the timing. See the difference.</p>
+  </header>
+  <section class="lab" aria-labelledby="lab-title">
+    <div class="lab-top"><div><p class="eyebrow">MOTION TIMING LAB</p><h2 id="lab-title">Six ways to get there.</h2></div><div class="transport"><button id="play" aria-pressed="false">Play</button><button id="restart" class="secondary">Restart</button></div></div>
+    <div class="controls">
+      <label>Duration <output id="duration-value">24 frames</output><input id="duration" type="range" min="6" max="120" value="24"></label>
+      <label>Travel <output id="travel-value">520 px</output><input id="travel" type="range" min="160" max="640" value="520"></label>
+      <label>Stagger <output id="stagger-value">0 frames</output><input id="stagger" type="range" min="0" max="12" value="0"></label>
+      <label class="fps-label">Frame rate<select id="fps"><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+    </div>
+    <div class="ruler"><span>POSITION / NORMALIZED STAGE</span><span id="clock">FRAME 000</span></div>
+    <div id="lanes" aria-label="Six animated motion comparisons"></div>
+    <div class="scrub"><label for="frame">Scrub the timeline</label><input id="frame" type="range" min="0" max="66" value="0"><span id="time-label">0.00 s</span></div>
+    <p class="caption">Movement begins at frame 18. Playback holds at the end, then loops. Scrubbing pauses playback.<br>The browser uses the same curve functions embedded in the After Effects expressions.</p>
+  </section>
+  <section class="notes"><div><p class="eyebrow">THE QUESTION</p><h2>Timing communicates<br>before the story does.</h2></div><p>Acceleration builds momentum. Deceleration softens an arrival. Anticipation pulls back; overshoot passes the target and settles. These are curve studies, ready for your own judgment and iteration.</p></section>
+  <section class="download"><div><p class="eyebrow">TAKE IT INTO YOUR WORKFLOW</p><h2>Built for After Effects.</h2><p>The ScriptUI panel creates a fresh comparison composition with editable controls. No footage or third-party plugins required.</p></div><a class="button" href="https://github.com/AnasAbukrayem/motion-timing-lab/blob/main/dist/MotionTimingLab.jsx">Get the JSX panel ↗</a></section>
+  <footer><span>DESIGN & DEVELOPMENT · ANAS ABUKRAYEM</span><span>v0.1.0 · MIT LICENSE</span></footer>
+</main>
+<script src="timing-core.js"></script><script src="preview.js"></script>
+</body></html>

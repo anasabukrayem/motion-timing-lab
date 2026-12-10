@@ -1,0 +1,12 @@
+{
+  "name": "motion-timing-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A standalone After Effects timing comparison panel with a matching browser preview.",
+  "author": "Anas Abukrayem",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
