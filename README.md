@@ -75,7 +75,7 @@ Each click creates a new folder and composition; existing layers and footage are
 
 **v0.1.0 is an experimental preview.** The browser was checked in Chrome at desktop and 390 px mobile width, including scrubbing and playback controls. Automated tests cover curve behavior, bounds, strict input validation, generated-expression equivalence, and reproducible builds.
 
-**After Effects host execution has not yet been verified.** Launching the host succeeded, but UI automation failed before the script could run. No AE version is currently claimed as tested, including docked-panel behavior. See [VALIDATION.md](VALIDATION.md) for the manual test checklist and limitations.
+**Host-tested in After Effects 27.0.1x10 on macOS.** The real-host diagnostic passed **4,215 assertions** covering all six curves at 24/25/30/60 fps, slider bounds, target guides, and invalid input. The default composition was also visually checked at its start, midpoint, and final hold. Docked-panel behavior, Undo, project reload, and rendered output remain unverified. See [VALIDATION.md](VALIDATION.md) for the exact scope and [scripts/HostSmokeTest.jsx](scripts/HostSmokeTest.jsx) to reproduce the diagnostic.
 
 ## Develop
 

@@ -25,7 +25,7 @@ The browser’s Play/Pause and Scrub controls are preview controls only; the AE 
 - **No window:** check that you downloaded the raw JSX and that the script completed. Report the AE version, OS, and exact error.
 - **Creation error:** the tool attempts to roll back only the new composition/folder. If it leaves objects behind, use Undo and report the failure.
 - **Text differs:** label typography uses the host’s default font. No external font is required.
-- **Expressions fail:** report the expression error and the selected AE expression engine. The expressions use ES3-style syntax, but host compatibility remains unverified.
+- **Expressions fail:** report the expression error and the selected AE expression engine. The expressions use ES3-style syntax, and real-host tests passed on AE 27.0.1x10; other versions remain unverified.
 - **Slider seems limited:** supported ranges are enforced in expressions. Values beyond the ranges have no extra effect.
 
 The runtime script requires no file-write or network permissions. Do not enable extra permissions to use it.

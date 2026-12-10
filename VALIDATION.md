@@ -22,20 +22,34 @@ Chrome: six lanes and curves render; scrub at frame 30 shows distinct expected p
 
 ## After Effects host check
 
-**Not completed.** After Effects 2027 opened to a blank Untitled Project. UI automation failed at the file selection stage before the script ran. There is no confirmed host execution, rendered output, or verified docked-panel compatibility.
+**PASS — After Effects 27.0.1x10, macOS.** On 10 December 2026, the actual host alert reported **4215 assertions; PASS — all checks succeeded.** This is a real AE scripting/expression-engine run, separate from the Node VM tests.
 
-Before treating the AE script as host-verified:
+The user opened the initial panel and created a default lab. The default 24 fps composition was visually inspected at frame 0, frame 30, and frame 287: six dots at the start, distinct midpoint positions including anticipation/overshoot, and a shared final target. The three default controls displayed 24, 520, and 0. No expression warning was visible.
 
-- [ ] Run the raw JSX in a blank project; check the floating palette.
-- [ ] Create a default lab and verify all six dots and target guides.
-- [ ] Scrub before frame 18, mid-motion, and after the end; inspect expression errors.
-- [ ] Change the three controls and confirm live updates.
-- [ ] Repeat at 24, 25, 30, and 60 fps, including maximum settings.
-- [ ] Confirm invalid text input produces an error without creating project objects.
-- [ ] Confirm one Undo removes the created folder/composition.
-- [ ] Test a second lab in the same project for isolated control references.
-- [ ] Test docked panel resize and project reload.
-- [ ] Render a short comparison and visually inspect it.
+The diagnostic [scripts/HostSmokeTest.jsx](scripts/HostSmokeTest.jsx) then created temporary labs at 24/25/30/60 fps and checked:
+
+- 1280 × 720 dimensions, 12-second duration, frame rate, and 42 layers.
+- All six dot Position expressions against expected coordinates at seven times per scenario.
+- Default, minimum, maximum, and out-of-range duration/travel/stagger values, with expression clamping.
+- Target guide positions and empty dot/target expression-error strings.
+- Invalid duration, unsupported frame rate, and invalid text rejection without new project items.
+
+The diagnostic removed its temporary QA compositions/folders and did not save files. It creates compositions through the same creation function as the UI; it does not automate every palette input or docked interaction. Multiple generated labs were present during the run, but different control values across simultaneously retained labs were not independently tested.
+
+### Reproduce
+
+Download the full repository, keep its folder layout, and run `scripts/HostSmokeTest.jsx` via **File → Scripts → Run Script File…**. The result appears in an alert. No file-write/network permission is needed. Use a disposable project for QA; AE may retain unused null-source solids in its Solids folder.
+
+### Remaining manual checks
+
+- [ ] Docked palette installation and resize.
+- [ ] One Undo removes a complete creation.
+- [ ] Project save/reload.
+- [ ] Rendered output inspection.
+- [ ] Palette field interaction for all settings and UI error messages.
+- [ ] Isolation with differing controls in multiple retained labs.
+
+Only the exact AE build above is host-tested. The pass does not establish support for every AE version or guarantee the absence of all defects.
 
 ## Scope
 
