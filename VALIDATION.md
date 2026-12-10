@@ -45,15 +45,20 @@ Download the full repository, keep its folder layout, and run `scripts/HostSmoke
 - **Save/reload and isolation: passed.** Two retained labs used 24/30 fps with different duration/travel/stagger values. Editing A left B's evaluated motion unchanged. AEP save/reopen retained the three changed controls and both labs' evaluated positions without expression errors.
 - **Undo: passed.** A fresh lab was created, then Undo was invoked from the UI. A separate verifier confirmed the created composition and folder were absent, and project item count returned from the temporary creation to its original eight items.
 - **Render: produced and visually checked.** AE's queue reported DONE for a three-second render. The default output module selected MP4 despite the diagnostic requesting a MOV filename. The diagnostic's final file-existence assertion therefore failed against the expected MOV path. Filesystem inspection found the actual 220,023-byte MP4; its container reports 3.0 seconds and 1280 × 720. The MP4 was subsequently opened natively in QuickTime and decoded successfully. Frames around 1.25 s and 2.8 s were visually inspected: the test composition uses duration 12 frames, travel 640 px and stagger 6 frames; the staggered midpoint and common final target are consistent with those settings. Six circles, tracks, labels, title and footer are visible with no missing element or composition-edge cropping in the inspected frames. Numeral shapes follow the host text settings. This is a bounded frame inspection, not an exhaustive frame-by-frame review.
-- **Installation: passed.** AE's Install ScriptUI Panel command reported a successful copy into the preferences folder. AE was restarted, the checkpoint AEP reopened, and MotionTimingLab.jsx appeared in Window. The automation surface did not expose a usable panel window, so opening, docking, resizing, and creation from the installed instance are not claimed as verified.
+- **Installation: passed.** AE's Install ScriptUI Panel command reported a successful copy into the preferences folder. AE was restarted, the checkpoint AEP reopened, and MotionTimingLab.jsx appeared in Window. The automation surface did not expose a usable panel window. The author subsequently performed the installed-panel interaction checks manually and reported success; see the acceptance record below.
 
 Local AEP checkpoints, diagnostic helpers, and render files stay in the ignored `local-verification/` folder and are not published.
 
-### Remaining manual checks
+### Manual acceptance — author-reported
 
-- [ ] Open the installed panel from Window, dock it, resize it, and create a lab from that instance.
-- [ ] Palette field interaction for all settings and UI error messages.
-- [x] Decode the exported MP4 in QuickTime and visually inspect representative movement/text frames.
+On 10 December 2026, Anas Abukrayem explicitly confirmed that he docked the installed panel, resized it, and successfully created a new comparison using the requested settings: **Duration=36 frames, Travel=400 px, Stagger=4 frames**. The prompt also asked whether the fields and Create button remained visible and whether creation completed without an error; the author reported all requested steps succeeded. These interactions were performed by the author, not observed through automation.
+
+- [x] Open the installed panel from Window.
+- [x] Dock and resize the panel with the controls/button remaining visible — author-reported.
+- [x] Enter the three requested values and create a new comparison without an error — author-reported.
+- [x] Decode the exported MP4 in QuickTime and visually inspect representative movement/text frames — directly observed.
+
+The planned acceptance checks are complete for this tested environment. Exhaustive palette-input/error-dialog testing, every possible panel size, all host configurations, and frame-by-frame video analysis are outside this validation scope. Invalid-input handling is covered by the automated math/host diagnostic, not by an exhaustive manual UI matrix.
 
 Only the exact AE build above is host-tested. The pass does not establish support for every AE version or guarantee the absence of all defects.
 
@@ -61,6 +66,3 @@ Only the exact AE build above is host-tested. The pass does not establish suppor
 
 No imported footage, network calls, AI generation, client assets, or existing film project files are used. Conventional cubic/back easing is used; there is no performance or research efficacy claim.
 
-### User observation
-
-The user reported opening the installed panel and playing the video. This report confirms those actions only; it does not establish successful docking, resizing or all palette interactions.

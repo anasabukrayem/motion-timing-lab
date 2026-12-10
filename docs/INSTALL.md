@@ -12,7 +12,7 @@
 
 Use **File → Scripts → Install ScriptUI Panel…** if your AE version offers it, select the JSX, and restart if prompted. Alternatively, copy the JSX into the application's `Scripts/ScriptUI Panels` folder following your version’s installation guidance. This may require an administrator account; the project does not change permissions or install itself.
 
-After Effects should list **MotionTimingLab.jsx** in the **Window** menu. Open it, then dock it in your workspace. Installation into the preferences folder and the Window menu entry were verified in AE 27.0.1x10 after restart. Docking and resize behavior remain unverified.
+After Effects should list **MotionTimingLab.jsx** in the **Window** menu. Open it, then dock it in your workspace. Installation into the preferences folder and the Window menu entry were verified in AE 27.0.1x10 after restart. The author manually confirmed opening, docking, resizing, and creating a new comparison from the installed panel with Duration=36, Travel=400, and Stagger=4.
 
 ## Editing a created lab
 
