@@ -20,3 +20,5 @@ Initial experimental preview.
 - Verified one-step Undo, saved-project reload, and differing controls in two independent labs.
 - Produced a 3-second MP4 and verified its container dimensions/duration; visual review remains pending.
 - Installed the ScriptUI panel and verified its Window entry after restart; docking/resize remains pending.
+
+- Decoded the exported MP4 in QuickTime and visually checked representative staggered and final-hold frames.
